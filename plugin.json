@@ -1,0 +1,26 @@
+{
+  "name": "credit-ring",
+  "version": "0.1.5",
+  "description": "See remaining personal credit beside the composer. Runs a local Windows helper to read Mira usage and locate the toolbar.",
+  "extensions": {
+    "pro.mira": {
+      "apiVersion": 1,
+      "displayName": "Credit Ring",
+      "displayNameZh": "余额环",
+      "descriptionZh": "在输入框旁显示个人额度。使用本机程序读取 Mira 额度、定位工具栏和绘制浮层。",
+      "category": "productivity",
+      "requires": { "host": "local", "os": ["win32"] },
+      "services": [{
+        "id": "meter", "mcp": "credit-ring-local", "idleSec": 60,
+        "tools": [
+          { "name": "ring_status", "title": "Read ring status", "titleZh": "查看浮层状态", "writes": false },
+          { "name": "ring_show", "title": "Show credit ring", "titleZh": "开启本机余额环", "writes": true },
+          { "name": "ring_hide", "title": "Close credit ring", "titleZh": "关闭本机余额环", "writes": true }
+        ]
+      }],
+      "contributes": {
+        "apps": [{ "id": "balance", "title": "Personal credit", "titleZh": "个人额度", "ui": "pro.mira/ui/balance.html", "surfaces": ["desktop"], "status": true }]
+      }
+    }
+  }
+}

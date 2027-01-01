@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "credit-ring-local": {
+      "command": "${PLUGIN_ROOT}/pro.mira/CreditRing.exe",
+      "args": ["--mcp"]
+    }
+  }
+}

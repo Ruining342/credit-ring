@@ -1,0 +1,11 @@
+/dist-plugin/
+*.zip
+*.pdb
+*.log
+.env
+.env.*
+*.user
+.vs/
+.vscode/
+Thumbs.db
+Desktop.ini
